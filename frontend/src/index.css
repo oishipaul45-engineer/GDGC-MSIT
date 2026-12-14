@@ -1319,3 +1319,37 @@ h1,h2,h3{font-weight:400;letter-spacing:-.045em;line-height:1.02}.section h2{col
 @media(max-width:850px){.joy-home .universe-story{grid-template-columns:repeat(2,minmax(0,1fr))}.joy-home .universe-panel:last-child{grid-column:1/-1;max-width:540px;width:100%;justify-self:center}.joy-home .join-band .wrap{grid-template-columns:minmax(0,1fr)}.joy-home .universe-finale{max-width:560px;width:100%;margin:0 auto 20px}}
 @media(max-width:560px){.joy-home .universe-story,.joy-home .universe-archive-grid{grid-template-columns:minmax(0,1fr)}.joy-home .universe-panel,.joy-home .universe-panel:nth-child(2),.joy-home .universe-panel:nth-child(3){transform:none}.joy-home .events-section .retro-windows .universe-event{border-right:0;border-bottom:3px dashed #b3261e}.joy-home .universe-domain-badge{font-size:10px;padding:5px 8px}}
 @media(prefers-reduced-motion:reduce){.joy-home .universe-finale img,.joy-home .universe-domain-visual img{animation:none}.joy-home .universe-panel,.joy-home .universe-event img{transition:none}}
+
+/* Final hero composition */
+.retro-hero .retro-title { padding-top: clamp(14px, 2.1vw, 34px); }
+.retro-hero h1 { font-size: clamp(54px, 7.8vw, 108px); margin: 13px auto 8px; line-height: .96; }
+.retro-hero .retro-title p { margin: 12px auto 0; font-size: clamp(16px, 1.85vw, 24px); }
+.retro-hero .hero-buttons { margin-top: 17px; }
+.retro-hero .hero-top { padding-block: 12px; }
+.retro-hero .retro-playground { margin-top: -8px; height: clamp(320px, 31vw, 410px); }
+.retro-hero .retro-cloud { overflow: visible; width: clamp(100px, 17vw, 235px); }
+.retro-hero .cloud-left { left: 4%; top: 25%; }
+.retro-hero .cloud-right { right: 4%; top: 20%; }
+[data-theme="dark"] .retro-playground .robot-stage::before {
+  background: radial-gradient(ellipse, #4285f432 0%, #4285f414 42%, transparent 72%);
+}
+@media (min-width: 1100px) and (max-height: 850px) {
+  .retro-hero .retro-title { padding-top: 12px; }
+  .retro-hero h1 { font-size: clamp(68px, 7vw, 96px); }
+  .retro-hero .retro-playground { height: 340px; }
+}
+@media (max-width: 850px) {
+  .retro-hero h1 { font-size: clamp(49px, 11vw, 84px); }
+  .retro-hero .retro-playground { height: 350px; margin-top: 0; }
+  .retro-hero .retro-cloud { opacity: .55; width: clamp(80px, 16vw, 135px); }
+  .retro-hero .cloud-left { left: 1%; top: 34%; }
+  .retro-hero .cloud-right { right: 1%; top: 24%; }
+}
+@media (max-width: 560px) {
+  .retro-hero .retro-title { padding-top: 20px; }
+  .retro-hero h1 { font-size: clamp(44px, 12vw, 66px); }
+  .retro-hero .retro-playground { height: 325px; }
+  .retro-hero .retro-cloud { width: 85px; opacity: .35; }
+  .retro-hero .cloud-left { top: 40%; }
+  .retro-hero .cloud-right { top: 34%; }
+}
