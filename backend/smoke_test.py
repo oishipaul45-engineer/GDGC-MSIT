@@ -5,6 +5,8 @@ from contextlib import closing
 ROOT=Path(__file__).resolve().parents[1]
 with tempfile.TemporaryDirectory() as tmp:
     env=dict(os.environ,GDGC_DB_PATH=str(Path(tmp)/'qa.db'),COOKIE_SECURE='0')
+    env.pop('DATABASE_URL', None)
+    env.pop('RENDER', None)
     with socket.socket() as sock:
         sock.bind(('127.0.0.1',0));port=sock.getsockname()[1]
     base=f'http://127.0.0.1:{port}'
