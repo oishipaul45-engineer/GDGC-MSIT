@@ -1353,3 +1353,32 @@ h1,h2,h3{font-weight:400;letter-spacing:-.045em;line-height:1.02}.section h2{col
   .retro-hero .cloud-left { top: 40%; }
   .retro-hero .cloud-right { top: 34%; }
 }
+
+/* GOOGLE ORGANIC DOODLES */
+.retro-hero .google-doodle {
+    position: absolute;
+    width: clamp(75px, 10vw, 145px);
+    height: auto;
+    pointer-events: none;
+    z-index: 1;
+    animation: google-drift 6s ease-in-out infinite;
+    filter: drop-shadow(0 5px 0 #4285f412);
+}
+.gd-left { left: 6%; top: 115px; }
+.gd-right { right: 6%; top: 100px; animation-delay: -2s !important; }
+.gd-wave { left: 4%; top: 320px; animation-delay: -1s !important; }
+.gd-orbit { right: 4%; top: 300px; animation-delay: -3s !important; }
+@keyframes google-drift {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+@media(max-width:1000px) {
+    .retro-hero .google-doodle { width: 75px; opacity: .65; }
+    .gd-wave, .gd-orbit { display: none; }
+}
+@media(max-width:560px) {
+    .retro-hero .google-doodle { display: none; }
+}
+@media(prefers-reduced-motion:reduce) {
+    .retro-hero .google-doodle { animation: none; }
+}
