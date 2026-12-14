@@ -16,10 +16,21 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 DB = Path(os.getenv("GDGC_DB_PATH", str(Path(__file__).parent / "gdgc.db"))).resolve()
 DB.parent.mkdir(parents=True, exist_ok=True)
 
-engine = create_engine(
-    f"sqlite:///{DB.as_posix()}",
-    connect_args={"check_same_thread": False}
-)
+database_url = os.getenv("DATABASE_URL", "").strip()
+
+if database_url:
+    if database_url.startswith("postgresql://"):
+        database_url = "postgresql+psycopg://" + database_url[len("postgresql://"):]
+    elif database_url.startswith("postgres://"):
+        database_url = "postgresql+psycopg://" + database_url[len("postgres://"):]
+    engine = create_engine(database_url, pool_pre_ping=True)
+elif os.getenv("RENDER") == "true":
+    raise RuntimeError("DATABASE_URL is required on Render for persistent storage")
+else:
+    engine = create_engine(
+        f"sqlite:///{DB.as_posix()}",
+        connect_args={"check_same_thread": False}
+    )
 
 SessionLocal = sessionmaker(bind=engine)
 hasher = PasswordHash.recommended()
@@ -71,6 +82,11 @@ ALLOWED_ORIGINS = set(os.getenv(
     "ALLOWED_ORIGINS",
     "http://localhost:5173,http://127.0.0.1:5173,http://127.0.0.1:8000"
 ).split(","))
+
+render_url = os.getenv("RENDER_EXTERNAL_URL", "").strip().rstrip("/")
+if render_url:
+    ALLOWED_ORIGINS.add(render_url)
+ALLOWED_ORIGINS.add("https://gdgc-msit.onrender.com")
 
 @app.middleware("http")
 async def check_origin(request: Request, call_next):
@@ -146,6 +162,7 @@ def health():
     return {
         "status": "online",
         "database": "connected",
+        "database_engine": engine.dialect.name,
         "project": "GDGC MSIT - THE /NEXT COLLECTIVE"
     }
 
