@@ -429,8 +429,31 @@ function Landing(){
   },[])
   return <main className="joy-home">
     <section className="hero wrap retro-hero">
-      <svg className="retro-cloud cloud-left" viewBox="-25 -10 350 225" aria-hidden="true"><path d="M-10 155C-19 100 15 57 68 65C90 1 187 4 215 65C261 51 309 88 304 131C300 176 252 194 211 178C173 206 119 192 100 169C56 192 6 181-10 155Z"/></svg>
-      <svg className="retro-cloud cloud-right" viewBox="-25 -10 350 225" aria-hidden="true"><path d="M-10 155C-19 100 15 57 68 65C90 1 187 4 215 65C261 51 309 88 304 131C300 176 252 194 211 178C173 206 119 192 100 169C56 192 6 181-10 155Z"/></svg>
+      <svg className="google-doodle gd-left" viewBox="0 0 140 140" aria-hidden="true">
+        <g transform="rotate(-16 70 70)" fill="none" strokeWidth="22" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M94 25L35 68" stroke="#4285F4"/>
+          <path d="M35 68L94 111" stroke="#34A853"/>
+        </g>
+      </svg>
+      <svg className="google-doodle gd-right" viewBox="0 0 140 140" aria-hidden="true">
+        <g transform="rotate(16 70 70)" fill="none" strokeWidth="22" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M45 25L104 68" stroke="#EA4335"/>
+          <path d="M104 68L45 111" stroke="#FBBC05"/>
+        </g>
+      </svg>
+      <svg className="google-doodle gd-wave" viewBox="0 0 180 100" aria-hidden="true">
+        <path d="M10 42C35-4 65-4 85 42S135 88 170 42" fill="none" stroke="#FBBC05" strokeWidth="9" strokeLinecap="round"/>
+        <circle cx="28" cy="85" r="7" fill="#EA4335"/>
+        <circle cx="146" cy="12" r="5" fill="#4285F4"/>
+      </svg>
+      <svg className="google-doodle gd-orbit" viewBox="0 0 150 150" aria-hidden="true">
+        <ellipse cx="75" cy="75" rx="65" ry="25" transform="rotate(-40 75 75)" fill="none" stroke="#4285F4" strokeWidth="5"/>
+        <ellipse cx="75" cy="75" rx="65" ry="25" transform="rotate(40 75 75)" fill="none" stroke="#34A853" strokeWidth="5"/>
+        <circle cx="75" cy="75" r="13" fill="#FBBC05"/>
+        <circle cx="120" cy="38" r="9" fill="#EA4335"/>
+      </svg>
+      
+      
       <div className="hero-top mono"><span>· GOOGLE DEVELOPER GROUPS ON CAMPUS</span><span>MSIT / KOLKATA</span></div>
       <div className="retro-title">
         <span className="retro-kicker">A little curiosity changes everything!</span>
