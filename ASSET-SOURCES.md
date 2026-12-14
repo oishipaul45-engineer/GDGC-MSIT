@@ -18,3 +18,23 @@ Community and event references:
 - https://gdgcmsit.netlify.app/
 
 The LinkedIn profile confirms the campus community and public activity updates, including Open Day, 2–4 December 2026. The site links to the official profile; no claim is made that the three existing photographs were downloaded from LinkedIn. To satisfy a strict social-photo interpretation, add a permitted image from an official post to the archive and record its post URL and credit here.
+
+## Social media highlights
+
+Photographs attributed to GDGC MSIT (@gdg_msit) on X,
+located through its publicly indexed social archive.
+
+- Profile: https://x.com/gdg_msit
+- Archive: https://www.sotwe.com/gdg_msit
+- Open Day group photograph:
+  https://pbs.twimg.com/media/F4dBkFpawAARkIl.jpg
+- Open Day speaker photograph:
+  https://pbs.twimg.com/media/F4dBkpjaAAAKuac.jpg
+- Cloud Community Day photograph:
+  https://pbs.twimg.com/media/GVL3hqsbEAALx2X.jpg
+
+December 2026 orientation content:
+https://www.linkedin.com/company/google-developer-group-on-campus-msit/
+
+Photographs remain the property of their respective rights holders.
+Confirm permission before public redistribution.

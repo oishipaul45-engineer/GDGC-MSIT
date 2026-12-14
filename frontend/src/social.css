@@ -1,0 +1,232 @@
+﻿.social-highlights {
+  --social-bg: #fff7e8;
+  --social-paper: #fffdf7;
+  --social-ink: #2455e7;
+  --social-text: #26344d;
+
+  background: var(--social-bg);
+  color: var(--social-text);
+  padding: clamp(65px, 9vw, 125px) 24px;
+  border-top: 8px solid #34A853;
+  border-bottom: 8px solid #EA4335;
+  overflow: hidden;
+}
+
+.social-inner {
+  max-width: 1250px;
+  margin: auto;
+}
+
+.social-kicker {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-family: "Space Mono", monospace;
+  font-size: 11px;
+  color: var(--social-ink);
+  border-bottom: 1px dashed currentColor;
+  padding-bottom: 16px;
+}
+
+.social-heading {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: end;
+  gap: 30px;
+  margin: 35px 0 55px;
+}
+
+.social-heading h2 {
+  font-family: "Coiny", sans-serif;
+  color: var(--social-ink);
+  font-size: clamp(48px, 8vw, 110px);
+  letter-spacing: -.035em;
+  line-height: .98;
+  margin: 15px 0 0;
+}
+
+.social-heading h2 em {
+  color: #EA4335;
+  font-style: normal;
+}
+
+.social-heading p {
+  line-height: 1.8;
+  font-size: 17px;
+  max-width: 380px;
+}
+
+.social-tag {
+  display: inline-block;
+  background: #FBBC05;
+  color: #17264e;
+  font-weight: 800;
+  padding: 9px 17px;
+  border: 2px solid #17264e;
+  box-shadow: 4px 4px 0 #17264e;
+  transform: rotate(-3deg);
+}
+
+.social-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 26px;
+  align-items: start;
+}
+
+.social-story {
+  min-width: 0;
+  padding: 12px;
+  background: var(--social-paper);
+  border: 2px solid var(--social-ink);
+  box-shadow: 6px 6px 0 var(--social-ink);
+  transition: transform .3s ease;
+}
+
+.social-story:hover {
+  transform: translateY(-5px);
+}
+
+.social-story a {
+  display: block;
+}
+
+.social-story img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 3px;
+}
+
+.social-photo-pair {
+  display: grid;
+  gap: 12px;
+}
+
+.social-cloud > a img {
+  max-height: 650px;
+  background: #e7edf7;
+}
+
+.social-copy {
+  padding: 20px 10px;
+}
+
+.social-date {
+  font-family: "Space Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.social-highlights h3 {
+  font-family: "Coiny", sans-serif;
+  font-size: clamp(24px, 3vw, 38px);
+  line-height: 1.15;
+  margin: 12px 0;
+  color: var(--social-ink);
+}
+
+.social-highlights p {
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+
+.social-copy a,
+.social-dispatch a {
+  color: var(--social-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.social-dispatch {
+  display: grid;
+  grid-template-columns: 72px minmax(0,1fr);
+  gap: 24px;
+  padding: clamp(24px, 4vw, 45px);
+  margin-top: 45px;
+  background: var(--social-paper);
+  border-left: 9px solid #4285F4;
+  border-radius: 6px;
+}
+
+.social-platform {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  background: #0A66C2;
+  color: white;
+  font-weight: 900;
+  font-size: 40px;
+  border-radius: 8px;
+}
+
+.social-follow {
+  margin-top: 45px;
+  padding: 30px;
+  text-align: center;
+  background: #FBBC05;
+  border: 2px solid #17264e;
+  box-shadow: 6px 6px 0 #17264e;
+}
+
+.social-follow h3 {
+  color: #17264e;
+}
+
+.social-follow a {
+  display: inline-block;
+  background: #2455e7;
+  color: white;
+  padding: 14px 24px;
+  margin-top: 12px;
+  font-weight: 700;
+  border-radius: 30px;
+}
+
+.social-credit {
+  font-size: 12px;
+  text-align: center;
+  margin-top: 30px;
+}
+
+:root[data-theme="dark"] .social-highlights {
+  --social-bg: #14213d;
+  --social-paper: #1e3154;
+  --social-ink: #a8c7fa;
+  --social-text: #e8efff;
+}
+
+@media(max-width: 850px) {
+  .social-heading,
+  .social-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media(max-width: 480px) {
+  .social-highlights {
+    padding-inline: 18px;
+  }
+
+  .social-dispatch {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  .social-follow {
+    padding: 24px 14px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .social-story {
+    transition: none;
+  }
+
+  .social-story:hover {
+    transform: none;
+  }
+}

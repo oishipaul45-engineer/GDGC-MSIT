@@ -1,3 +1,6 @@
+import './byte-voice.css'
+import './byte-toggle.css'
+import SocialHighlights from './SocialHighlights'
 import { Studio, Journal, ByteGuide, PassDownload, AdminTools, MissingPage, LoadingPass } from './Experience'
 import { Code2, BrainCircuit, Cloud, PenTool, Users } from 'lucide-react'
 import { Component, Suspense, useEffect, useRef, useState } from 'react'
@@ -65,7 +68,7 @@ function BytePart({
   )
 }
 
-function ByteRobot(){
+function ByteRobot({speaking=false}:{speaking?:boolean}){
   const body = useRef<Group>(null)
   const head = useRef<Group>(null)
   const arm = useRef<Group>(null)
@@ -82,7 +85,9 @@ function ByteRobot(){
     const k = 1-Math.exp(-dt*5)
 
     if(body.current){
-      body.current.position.y = .13*Math.sin(t*1.6)
+      body.current.position.y =
+        .13*Math.sin(t*1.6) +
+        (speaking ? .07*Math.sin(t*10) : 0)
 
       body.current.rotation.y +=
         (state.pointer.x*.35-body.current.rotation.y)*k
@@ -100,7 +105,7 @@ function ByteRobot(){
 
     if(arm.current){
       arm.current.rotation.z =
-        -.35+.28*Math.sin(t*3.1)
+        -.35+.28*Math.sin(t*3.1)+(speaking?.15*Math.sin(t*9):0)
     }
 
     if(eyes.current){
@@ -249,9 +254,102 @@ function ByteRobot(){
   )
 }
 
+// BYTE_VOICE_INSTALLED
+// BYTE_CUTE_AUDIO_V2
+
+const byteDialogues = [
+  "Hi hi! Yay! You found me!",
+  "Hee hee hee! That tickles!",
+  "Umm... can I have a hug? Pretty please?",
+  "Yippee! I have a new friend!",
+  "Aww... my little cookie is gone.",
+  "Eeep! You scared me!",
+  "Psst! I think you're really cool!",
+  "Boop! Mwah! Tiny robot kiss!"
+]
+
 function Scene(){
+  const [dialogue,setDialogue] = useState('')
+  const [speaking,setSpeaking] = useState(false)
+
+  const nextLine = useRef(0)
+  const turn = useRef(0)
+  const audio = useRef<HTMLAudioElement | null>(null)
+  const timer = useRef<number | undefined>(undefined)
+
+  useEffect(()=>{
+    return ()=>{
+      turn.current++
+      audio.current?.pause()
+      window.clearTimeout(timer.current)
+    }
+  },[])
+
+  function talk(){
+    const currentTurn = ++turn.current
+
+    audio.current?.pause()
+    window.clearTimeout(timer.current)
+
+    const index = nextLine.current
+    nextLine.current = (index+1)%byteDialogues.length
+
+    setDialogue(byteDialogues[index])
+    setSpeaking(true)
+
+    const clip = new Audio(
+      `/byte-cute/cute-${index}.mp3`
+    )
+
+    clip.volume = .85
+    audio.current = clip
+
+    function finish(){
+      if(turn.current !== currentTurn) return
+
+      window.clearTimeout(timer.current)
+      audio.current = null
+      setSpeaking(false)
+
+      timer.current = window.setTimeout(()=>{
+        setDialogue('')
+      }, 3000)
+    }
+
+    timer.current = window.setTimeout(finish, 10000)
+
+    clip.onended = finish
+    clip.onerror = finish
+
+    clip.play().catch(error=>{
+      console.error('Byte audio:', error)
+      finish()
+    })
+  }
+
+
   return (
-    <div className="scene byte-scene">
+    <div
+      className={'scene byte-scene'+(speaking?' byte-talking':'')}
+      role="button"
+      tabIndex={0}
+      aria-label="Talk to Byte"
+      onClick={talk}
+      onKeyDown={e=>{
+        if(e.key==='Enter'||e.key===' '){
+          e.preventDefault()
+          talk()
+        }
+      }}
+    >
+      <div className="byte-speech-region" aria-live="polite">
+        {dialogue && (
+          <div className="byte-speech-bubble">
+            {dialogue}
+          </div>
+        )}
+      </div>
+
 
       <div className="byte-halo"/>
 
@@ -293,7 +391,7 @@ function Scene(){
               color="#a9ceff"
             />
 
-            <ByteRobot/>
+            <ByteRobot speaking={speaking}/>
 
           </Canvas>
 
@@ -331,8 +429,8 @@ function Landing(){
   },[])
   return <main className="joy-home">
     <section className="hero wrap retro-hero">
-      <svg className="retro-cloud cloud-left" viewBox="0 0 310 200" aria-hidden="true"><path d="M-10 155C-19 100 15 57 68 65C90 1 187 4 215 65C261 51 309 88 304 131C300 176 252 194 211 178C173 206 119 192 100 169C56 192 6 181-10 155Z"/></svg>
-      <svg className="retro-cloud cloud-right" viewBox="0 0 310 200" aria-hidden="true"><path d="M-10 155C-19 100 15 57 68 65C90 1 187 4 215 65C261 51 309 88 304 131C300 176 252 194 211 178C173 206 119 192 100 169C56 192 6 181-10 155Z"/></svg>
+      <svg className="retro-cloud cloud-left" viewBox="-25 -10 350 225" aria-hidden="true"><path d="M-10 155C-19 100 15 57 68 65C90 1 187 4 215 65C261 51 309 88 304 131C300 176 252 194 211 178C173 206 119 192 100 169C56 192 6 181-10 155Z"/></svg>
+      <svg className="retro-cloud cloud-right" viewBox="-25 -10 350 225" aria-hidden="true"><path d="M-10 155C-19 100 15 57 68 65C90 1 187 4 215 65C261 51 309 88 304 131C300 176 252 194 211 178C173 206 119 192 100 169C56 192 6 181-10 155Z"/></svg>
       <div className="hero-top mono"><span>· GOOGLE DEVELOPER GROUPS ON CAMPUS</span><span>MSIT / KOLKATA</span></div>
       <div className="retro-title">
         <span className="retro-kicker">A little curiosity changes everything!</span>
@@ -374,15 +472,82 @@ function Landing(){
     <section id="people" className="wrap section reveal people-section"><div className="section-marker mono"><span><b>04.</b> THE HUMANS</span><span>BEHIND EVERY GOOD IDEA</span></div><div className="people-grid"><div><span className="handwritten section-hand">different minds, one community.</span><h2>Built by<br/><em>students.</em></h2><p className="lead">domain leads, creators and volunteers. Different skills, one shared curiosity.</p><a className="textlink" href={linkedin} target="_blank" rel="noreferrer">Meet the team on LinkedIn <ArrowUpRight size={18}/></a></div><div className="universe-collage"><img src="/byte-universe/collage.svg" alt="Illustrated collage of notebooks, code windows, laptop and Byte" loading="lazy"/><span className="handwritten">Different skills. One shared curiosity.</span></div></div></section>
     
     <section className="wrap section universe-archive" id="community-memories"><div className="section-marker mono"><span>COMMUNITY MEMORIES</span><span>THE REAL PEOPLE BEHIND THE STORY</span></div><h2>Beyond the illustrations.</h2><p>Real moments from the GDGC MSIT community archive. Photographs: GDGC MSIT reference website.</p><div className="universe-archive-grid"><Photo file="gathering.png" alt="GDGC MSIT community group in an auditorium"/><Photo file="people.png" alt="GDGC MSIT community members together"/><Photo file="together.png" alt="GDGC MSIT group photograph"/></div><a className="textlink" href={chapter} target="_blank" rel="noreferrer">Official chapter archive <ArrowUpRight size={18}/></a><p><a className="textlink" href="https://gdgcmsit.netlify.app/" target="_blank" rel="noreferrer">View photo sources</a> &nbsp; <a className="textlink" href={linkedin} target="_blank" rel="noreferrer">Official LinkedIn updates</a></p></section>
+    <SocialHighlights/>
     <section className="join-band reveal"><div className="wrap section"><div className="section-marker mono"><span><b>05.</b> YOUR NEXT MOVE</span><span>THE DOOR IS OPEN</span></div><div className="join-copy"><span className="handwritten">You don't have to know it all.</span><h2>Just bring<br/>your <em>curiosity.</em></h2><p>Start with a conversation. End with something that matters.</p><Link className="cta" to="/join">Count me in <ArrowUpRight/></Link><Link className="join-login" to="/login">Already a member? Sign in ↗</Link></div><div className="universe-finale"><img src="/byte-universe/finale.svg" alt="Byte inviting you to start your next chapter" loading="lazy"/></div></div></section>
   </main>
 }
 
-function Auth({mode,onUser}:{mode:'join'|'login'|'admin';onUser:(u:User)=>void}){const nav=useNavigate();const [step,setStep]=useState(1);const [error,setError]=useState('');const [busy,setBusy]=useState(false);const [form,setForm]=useState({name:'',email:'',password:'',college:'',department:'',year:'',domain:mode==='join'?(domains.find(d=>d[0]===new URLSearchParams(window.location.search).get('domain'))?.[0]||''):''});const join=mode==='join';const admin=mode==='admin';function field(name:keyof typeof form,label:string,type='text',min=2){return <label>{label}<input value={form[name]} onChange={e=>setForm({...form,[name]:e.target.value})} type={type} required minLength={min} maxLength={name==='password'?128:150} autoComplete={name==='password'?(join?'new-password':'current-password'):name==='email'?'email':name==='name'?'name':'off'}/></label>}async function submit(e:FormEvent){e.preventDefault();setError('');if(join&&step===1){setStep(2);return}setBusy(true);try{const u=await api<User>(join?'/auth/register':admin?'/admin/login':'/auth/login',join?form:{email:form.email,password:form.password});onUser(u);nav(admin?'/admin':'/passport')}catch(e){setError((e as Error).message)}finally{setBusy(false)}}return <main className="wrap auth-layout"><aside><span className="mono">{admin?'RESTRICTED ACCESS':'THE /NEXT COLLECTIVE'}</span><h1>{admin?'Behind the':join?'Make your':'Welcome'}<br/><em>{admin?'scenes.':join?'next move.':'back.'}</em></h1><p>{admin?'Authorized administrators only.':join?'Your community journey begins here.':'Your next idea is waiting.'}</p><div className="mini-art"><i/><i/><i/><i/></div></aside><form className="auth-form" onSubmit={submit}><span className="mono">{join?`MEMBER ONBOARDING / 0${step} OF 02`:admin?'ADMIN SIGN IN':'MEMBER SIGN IN'}</span><h2>{join?(step===1?'Identity':'Your interests'):'Sign in'}</h2>{join&&step===1&&field('name','Full name')}{(!join||step===1)&&<>{field('email','Email','email')}{field('password','Password (minimum 10 characters)','password',10)}</>}{join&&step===2&&<>{field('college','College')}{field('department','Department')}<label>Year<select value={form.year} required onChange={e=>setForm({...form,year:e.target.value})}><option value="">Select year</option>{['1st','2nd','3rd','4th','Other'].map(y=><option key={y}>{y}</option>)}</select></label><label>Interested domain<select value={form.domain} required onChange={e=>setForm({...form,domain:e.target.value})}><option value="">Select domain</option>{domains.map(d=><option key={d[0]}>{d[0]}</option>)}</select></label><p className="small">Your registration details are stored for this project and visible to authorized administrators.</p></>}{error&&<p className="error" role="alert">{error}</p>}<button className="cta" disabled={busy}>{busy?'Please wait...':join&&step===1?'Continue':join?'Create member account':'Sign in'} <ArrowUpRight/></button>{join&&step===2&&<button className="plain" type="button" onClick={()=>setStep(1)}>← Back</button>}<Link className="textlink" to={join?'/login':admin?'/':'/join'}>{join?'Already registered? Sign in':admin?'Return to website':'Create an account'}</Link></form></main>}
+function Auth({mode,onUser}:{mode:'join'|'login'|'admin';onUser:(u:User)=>void}){const nav=useNavigate();const [step,setStep]=useState(1);const [error,setError]=useState('');const [busy,setBusy]=useState(false);const [form,setForm]=useState({name:'',email:'',password:'',college:'',department:'',year:'',domain:mode==='join'?(domains.find(d=>d[0]===new URLSearchParams(window.location.search).get('domain'))?.[0]||''):''});const join=mode==='join';const admin=mode==='admin';function field(name:keyof typeof form,label:string,type='text',min=2){return <label>{label}<input value={form[name]} onChange={e=>setForm({...form,[name]:e.target.value})} type={type} required minLength={min} maxLength={name==='password'?128:150} autoComplete={name==='password'?(join?'new-password':'current-password'):name==='email'?'email':name==='name'?'name':'off'}/></label>}async function submit(e:FormEvent){e.preventDefault();setError('');if(join&&step===1){setStep(2);return}setBusy(true);try{const u=await api<User>(join?'/auth/register':admin?'/admin/login':'/auth/login',join?form:{email:form.email,password:form.password});onUser(u);nav(admin?'/admin':'/passport')}catch(e){setError((e as Error).message)}finally{setBusy(false)}}return <main className="wrap auth-layout"><aside><span className="mono">{admin?'RESTRICTED ACCESS':'THE /NEXT COLLECTIVE'}</span><h1>{admin?'Behind the':join?'Make your':'Welcome'}<br/><em>{admin?'scenes.':join?'next move.':'back.'}</em></h1><p>{admin?'Authorized administrators only.':join?'Your community journey begins here.':'Your next idea is waiting.'}</p><div className="mini-art"><i/><i/><i/><i/></div></aside><form className="auth-form" onSubmit={submit}><span className="mono">{join?`MEMBER ONBOARDING / 0${step} OF 02`:admin?'ADMIN SIGN IN':'MEMBER SIGN IN'}</span><h2>{join?(step===1?'Identity':'Your interests'):'Sign in'}</h2>{join&&step===1&&field('name','Full name')}{(!join||step===1)&&<>{field('email','Email','email')}{field('password','Password (minimum 10 characters)','password',10)}</>}{join&&step===2&&<>{field('college','College')}{field('department','Department')}<label>Year<select value={form.year} required onChange={e=>setForm({...form,year:e.target.value})}><option value="">Select year</option>{['1st','2nd','3rd','4th','Other'].map(y=><option key={y}>{y}</option>)}</select></label><label>Interested domain<select value={form.domain} required onChange={e=>setForm({...form,domain:e.target.value})}><option value="">Select domain</option>{domains.map(d=><option key={d[0]}>{d[0]}</option>)}</select></label><p className="small">Your registration details are stored for this project and visible to authorized administrators.</p></>}{error&&<p className="error" role="alert">{error}</p>}<button className="cta" disabled={busy}>{busy?'Please wait...':join&&step===1?'Continue':join?'Create member account':'Sign in'} <ArrowUpRight/></button>{join&&step===2&&<button className="plain" type="button" onClick={()=>setStep(1)}>â† Back</button>}<Link className="textlink" to={join?'/login':admin?'/':'/join'}>{join?'Already registered? Sign in':admin?'Return to website':'Create an account'}</Link></form></main>}
 function Passport({user}:{user:User|null}){if(!user||user.role!=='member')return <main className="wrap section"><h2>Member access</h2><Link className="cta" to="/login">Sign in</Link></main>;return <main className="wrap section"><span className="mono">MEMBER PASSPORT / {String(user.id).padStart(5,'0')}</span><h2>Hello,<br/><em>{user.name}.</em></h2><div className="passport"><span className="mono">GDGC MSIT / DIGITAL MEMBER RECORD</span><h3>{user.name}</h3><p>{user.email}</p><dl><dt>DOMAIN</dt><dd>{user.domain}</dd><dt>COLLEGE</dt><dd>{user.college}</dd><dt>DEPARTMENT</dt><dd>{user.department}</dd><dt>YEAR</dt><dd>{user.year}</dd></dl></div><PassDownload user={user}/><p>This is a website account, not official core-team selection.</p><Link className="textlink" to="/">Explore the collective</Link></main>}
 function Admin({user}:{user:User|null}){const [members,setMembers]=useState<User[]>([]);const [query,setQuery]=useState('');const [error,setError]=useState('');const [loading,setLoading]=useState(true);useEffect(()=>{if(user?.role==='admin'){setLoading(true);api<{members:User[]}>('/admin/members').then(d=>setMembers(d.members)).catch(e=>setError(e.message)).finally(()=>setLoading(false))}},[user]);if(user?.role!=='admin')return <main className="wrap section"><h2>Restricted access.</h2><Link className="cta" to="/admin/login">Admin sign in</Link></main>;const shown=members.filter(m=>Object.values(m).some(v=>String(v).toLowerCase().includes(query.toLowerCase())));return <main className="wrap section"><span className="mono">OPERATIONS / MEMBER DIRECTORY</span><h2>Community <em>index.</em></h2><div className="admin-toolbar"><strong>{members.length} registered members</strong><label><Search size={18}/><input aria-label="Search members" placeholder="Search members" value={query} onChange={e=>setQuery(e.target.value)}/></label></div>{error&&<p role="alert" className="error">{error}</p>}{!loading&&!error&&<AdminTools members={members}/>}
 {loading?<p>Loading records...</p>:<div className="table-wrap"><table><thead><tr>{['ID','Name','Email','College','Department','Year','Domain','Registered'].map(x=><th key={x}>{x}</th>)}</tr></thead><tbody>{shown.map(m=><tr key={m.id}><td>{m.id}</td><td>{m.name}</td><td>{m.email}</td><td>{m.college}</td><td>{m.department}</td><td>{m.year}</td><td>{m.domain}</td><td>{new Date(m.created_at*1000).toLocaleDateString()}</td></tr>)}</tbody></table>{!shown.length&&<p>No matching members.</p>}</div>}</main>}
-export default function App(){const [dark,setDark]=useState(()=>localStorage.getItem('gdgc-theme')==='dark');const [user,setUser]=useState<User|null>(null);const [ready,setReady]=useState(false);const [menu,setMenu]=useState(false);const loc=useLocation();const nav=useNavigate();useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light';localStorage.setItem('gdgc-theme',dark?'dark':'light')},[dark]);useEffect(()=>{api<User>('/auth/me').then(setUser).catch(()=>{}).finally(()=>setReady(true))},[]);useEffect(()=>{setMenu(false);if(!loc.hash)window.scrollTo(0,0);else requestAnimationFrame(()=>document.getElementById(loc.hash.slice(1))?.scrollIntoView())},[loc.pathname,loc.hash]);async function logout(){try{await api('/auth/logout',{});setUser(null);nav('/')}catch{alert('Could not sign out. Please try again.')}}return <><header className="header"><div className="wrap nav"><Link className="brand" to="/"><span className="mark"><i/><i/><i/><i/></span><span>GDGC<span className="slash">/</span>MSIT<small>THE NEXT COLLECTIVE</small></span></Link><nav className={menu?'links open':'links'} aria-label="Main navigation">{['about','domains','experiments','events','people'].map(s=><Link key={s} to={'/#'+s}>{s}</Link>)}</nav><div className="nav-actions"><button className="icon-btn" aria-label={dark?'Light mode':'Dark mode'} onClick={()=>setDark(!dark)}>{dark?<Sun size={20}/>:<Moon size={20}/>}</button>{user?<><Link className="nav-join" to={user.role==='admin'?'/admin':'/passport'}>Account</Link><button className="icon-btn" aria-label="Log out" onClick={logout}><LogOut size={19}/></button></>:<Link className="nav-join" to="/join">Join <ArrowUpRight size={16}/></Link>}<button className="menu-btn icon-btn" aria-label="Menu" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div></div></header><Routes><Route path="/" element={<Landing/>}/><Route path="/join" element={<Auth key="join" mode="join" onUser={setUser}/>}/><Route path="/login" element={<Auth key="login" mode="login" onUser={setUser}/>}/><Route path="/admin/login" element={<Auth key="admin" mode="admin" onUser={setUser}/>}/><Route path="/passport" element={ready?<Passport user={user}/>:<LoadingPass/>}/><Route path="/admin" element={ready?<Admin user={user}/>:<LoadingPass/>}/><Route path="*" element={<MissingPage/>}/></Routes><ByteGuide/><footer className="wrap footer"><div><strong>GDGC / MSIT</strong><p>Meghnad Saha Institute of Technology<br/>Kolkata, India</p></div><div><a href={chapter} target="_blank" rel="noreferrer">Official chapter ↗</a><a href={linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a><Link to="/admin/login">Admin access</Link></div><span className="mono">DESIGNED FOR THE CURIOUS.<br/>INDEPENDENT STUDENT PROJECT / 2026</span></footer></>}
+export default function App(){const [dark,setDark]=useState(()=>localStorage.getItem('gdgc-theme')==='dark');const [user,setUser]=useState<User|null>(null);const [ready,setReady]=useState(false);const [menu,setMenu]=useState(false);const loc=useLocation();const nav=useNavigate();useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light';localStorage.setItem('gdgc-theme',dark?'dark':'light')},[dark]);useEffect(()=>{api<User>('/auth/me').then(setUser).catch(()=>{}).finally(()=>setReady(true))},[]);useEffect(()=>{setMenu(false);if(!loc.hash)window.scrollTo(0,0);else requestAnimationFrame(()=>document.getElementById(loc.hash.slice(1))?.scrollIntoView())},[loc.pathname,loc.hash]);async function logout(){try{await api('/auth/logout',{});setUser(null);nav('/')}catch{alert('Could not sign out. Please try again.')}}return <><header className="header"><div className="wrap nav"><Link className="brand" to="/"><span className="mark"><i/><i/><i/><i/></span><span>GDGC<span className="slash">/</span>MSIT<small>THE NEXT COLLECTIVE</small></span></Link><nav className={menu?'links open':'links'} aria-label="Main navigation">{['about','domains','experiments','events','people'].map(s=><Link key={s} to={'/#'+s}>{s}</Link>)}</nav><div className="nav-actions"><button
+    type="button"
+    className="byte-nav-switch"
+    aria-label={dark?'Light mode':'Dark mode'}
+    aria-pressed={dark}
+    onClick={()=>setDark(!dark)}
+>
+    <svg viewBox="0 0 92 44" aria-hidden="true">
+
+        <g className="byte-day">
+            <circle cx="72" cy="13" r="9" fill="#FBBC05"/>
+            <path
+                d="M48 35Q48 24 60 26Q68 13 78 26Q91 23 91 35Z"
+                fill="#fff7e8"
+            />
+            <Sun x={63} y={4} width={18} height={18}
+                color="#e6a000" strokeWidth={1.5}/>
+        </g>
+
+        <g className="byte-night">
+            <Moon x={9} y={9} width={23} height={23}
+                color="#FBBC05" fill="#FBBC05" strokeWidth={1}/>
+            <circle cx="8" cy="8" r="2" fill="#EA4335"/>
+            <circle cx="36" cy="8" r="2" fill="#4285F4"/>
+            <circle cx="36" cy="35" r="2" fill="#34A853"/>
+            <circle cx="10" cy="36" r="2" fill="#FBBC05"/>
+        </g>
+
+        <g className="byte-slider">
+            <path d="M18 7V1"
+                stroke="#4285F4" strokeWidth="3"/>
+
+            <circle cx="18" cy="2" r="3.5"
+                fill="#EA4335"/>
+
+            <rect x="0" y="7" width="36" height="30"
+                rx="13" fill="#FBBC05" stroke="#d39c00"/>
+
+            <rect x="5" y="12" width="26" height="19"
+                rx="9" fill="#071a47"/>
+
+            <g className="byte-awake">
+                <ellipse cx="12" cy="19" rx="2.5" ry="4"
+                    fill="#fff7e8"/>
+                <ellipse cx="24" cy="19" rx="2.5" ry="4"
+                    fill="#fff7e8"/>
+            </g>
+
+            <g className="byte-asleep">
+                <path d="M9 19q3 4 6 0m6 0q3 4 6 0"
+                    stroke="#fff7e8"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    fill="none"/>
+            </g>
+
+            <path d="M14 25q4 4 8 0"
+                stroke="#fff7e8"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                fill="none"/>
+        </g>
+
+    </svg>
+</button>{user?<><Link className="nav-join" to={user.role==='admin'?'/admin':'/passport'}>Account</Link><button className="icon-btn" aria-label="Log out" onClick={logout}><LogOut size={19}/></button></>:<Link className="nav-join" to="/join">Join <ArrowUpRight size={16}/></Link>}<button className="menu-btn icon-btn" aria-label="Menu" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div></div></header><Routes><Route path="/" element={<Landing/>}/><Route path="/join" element={<Auth key="join" mode="join" onUser={setUser}/>}/><Route path="/login" element={<Auth key="login" mode="login" onUser={setUser}/>}/><Route path="/admin/login" element={<Auth key="admin" mode="admin" onUser={setUser}/>}/><Route path="/passport" element={ready?<Passport user={user}/>:<LoadingPass/>}/><Route path="/admin" element={ready?<Admin user={user}/>:<LoadingPass/>}/><Route path="*" element={<MissingPage/>}/></Routes><ByteGuide/><footer className="wrap footer"><div><strong>GDGC / MSIT</strong><p>Meghnad Saha Institute of Technology<br/>Kolkata, India</p></div><div><a href={chapter} target="_blank" rel="noreferrer">Official chapter ↗</a><a href={linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a><Link to="/admin/login">Admin access</Link></div><span className="mono">DESIGNED FOR THE CURIOUS.<br/>INDEPENDENT STUDENT PROJECT / 2026</span></footer></>}
+
+
 
 
 
