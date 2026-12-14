@@ -1,0 +1,7 @@
+*.tsx linguist-language=TypeScript
+*.ts linguist-language=TypeScript
+*.css linguist-language=CSS
+*.py linguist-language=Python
+*.html linguist-language=HTML
+*.js linguist-language=JavaScript
+*.svg linguist-generated=true
