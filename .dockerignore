@@ -1,0 +1,17 @@
+.git
+.venv
+**/node_modules
+**/dist
+**/__pycache__
+**/*.db
+**/*.db-*
+**/*.sqlite*
+.env
+.env.*
+**/*backup*
+/final-fix
+/byte-universe
+/experience-upgrade
+/retro-redesign
+/joy-redesign
+*.zip

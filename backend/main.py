@@ -1,4 +1,4 @@
-﻿import os
+import os
 import time
 import secrets
 import hashlib
@@ -13,7 +13,8 @@ from sqlalchemy import create_engine, String, Integer, ForeignKey, select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
-DB = Path(__file__).parent / "gdgc.db"
+DB = Path(os.getenv("GDGC_DB_PATH", str(Path(__file__).parent / "gdgc.db"))).resolve()
+DB.parent.mkdir(parents=True, exist_ok=True)
 
 engine = create_engine(
     f"sqlite:///{DB.as_posix()}",

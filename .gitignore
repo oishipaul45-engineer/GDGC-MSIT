@@ -21,9 +21,13 @@ __pycache__/
 .env.*
 !.env.example
 *backup*
-joy-redesign/
-retro-redesign/
-experience-upgrade/
+/joy-redesign/
+/retro-redesign/
+/experience-upgrade/
 /byte-universe/
 *.zip
 
+/final-fix/
+/final-backup-*/
+test-results/
+playwright-report/
