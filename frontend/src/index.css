@@ -1382,3 +1382,65 @@ h1,h2,h3{font-weight:400;letter-spacing:-.045em;line-height:1.02}.section h2{col
 @media(prefers-reduced-motion:reduce) {
     .retro-hero .google-doodle { animation: none; }
 }
+
+
+/* Byte stage and sticker spacing polish */
+.retro-hero .retro-playground {
+  max-width: 1160px;
+  height: clamp(440px, 39vw, 540px);
+  margin-top: -8px;
+}
+.retro-hero .retro-playground .robot-stage {
+  width: min(62%, 700px);
+  max-width: 700px;
+  height: 100%;
+  min-height: 0;
+  padding: 0 0 20px;
+}
+.retro-hero .retro-playground .sticker-smile {
+  right: 3%;
+  top: 5%;
+  width: clamp(120px, 14vw, 180px);
+  transform: rotate(7deg);
+}
+.retro-hero .sticker-smile strong {
+  width: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+  overflow-wrap: normal;
+  font-size: clamp(15px, 1.7vw, 24px);
+  line-height: 1.15;
+  padding: 7px 10px;
+}
+.retro-hero .retro-playground .sticker-star {
+  right: 5%;
+  bottom: 6%;
+  width: clamp(125px, 15vw, 180px);
+}
+.retro-hero .retro-playground .sticker-star strong {
+  font-size: clamp(15px, 1.8vw, 24px);
+  line-height: 1.05;
+  padding: 0 8px 22%;
+}
+.retro-hero .retro-playground .sticker-code { left: 3%; top: 13%; width: clamp(100px, 14vw, 165px); }
+.retro-hero .retro-playground .sticker-eyes { left: 7%; bottom: 11%; width: clamp(85px, 12vw, 135px); }
+@media (max-width: 850px) {
+  .retro-hero .retro-playground { height: 440px; margin-top: 0; }
+  .retro-hero .retro-playground .robot-stage { width: min(78%, 520px); }
+  .retro-hero .retro-playground .sticker-smile { right: 1%; width: 105px; top: 4%; }
+  .retro-hero .retro-playground .sticker-star { right: 1%; width: 115px; bottom: 7%; }
+  .retro-hero .retro-playground .sticker-code { left: 1%; width: 105px; top: 11%; }
+  .retro-hero .retro-playground .sticker-eyes { left: 1%; width: 90px; }
+  .retro-hero .sticker-smile strong, .retro-hero .retro-playground .sticker-star strong { font-size: 15px; }
+}
+@media (max-width: 560px) {
+  .retro-hero .retro-playground { height: 390px; }
+  .retro-hero .retro-playground .robot-stage { width: 100%; max-width: none; padding-bottom: 24px; }
+  .retro-hero .retro-playground .retro-sticker { z-index: 1; }
+  .retro-hero .retro-playground .sticker-smile { right: 0; top: 1%; width: 75px; }
+  .retro-hero .retro-playground .sticker-star { right: 0; bottom: 7%; width: 83px; }
+  .retro-hero .retro-playground .sticker-code { left: 0; top: 5%; width: 72px; }
+  .retro-hero .retro-playground .sticker-eyes { left: 0; bottom: 9%; width: 65px; }
+  .retro-hero .sticker-smile strong, .retro-hero .retro-playground .sticker-star strong { font-size: 12px; }
+  .retro-hero .sticker-smile strong { padding: 4px; }
+}
