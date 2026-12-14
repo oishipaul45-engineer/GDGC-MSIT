@@ -24,5 +24,6 @@ __pycache__/
 joy-redesign/
 retro-redesign/
 experience-upgrade/
-byte-universe/
+/byte-universe/
 *.zip
+
