@@ -281,6 +281,59 @@ def create_admin():
 
     print("ADMIN ACCOUNT CREATED")
 
+def provision_admin_from_env():
+    """Optional, server-side provisioning; never exposed as a public endpoint."""
+    email = os.getenv("GDGC_ADMIN_EMAIL", "").strip().lower()
+    password = os.getenv("GDGC_ADMIN_PASSWORD", "")
+    reset = os.getenv("GDGC_ADMIN_RESET") == "1"
+    if not email and not password:
+        return
+    if not email or not password:
+        print("ADMIN SETUP: both email and password are required", flush=True)
+        return
+    try:
+        credentials = Login(email=email, password=password)
+    except ValueError:
+        print("ADMIN SETUP: invalid email or password length", flush=True)
+        return
+    email = str(credentials.email).lower()
+    with SessionLocal() as db:
+        existing = db.scalar(select(User).where(User.email == email))
+        if existing:
+            if existing.role != "admin":
+                print("ADMIN SETUP: email belongs to a member; choose another email", flush=True)
+                return
+            if hasher.verify(password, existing.password):
+                print("ADMIN SETUP: account already ready", flush=True)
+                return
+            if not reset:
+                print("ADMIN SETUP: existing admin unchanged; explicit reset required", flush=True)
+                return
+            existing.password = hasher.hash(password)
+            for session in db.scalars(select(LoginSession).where(LoginSession.user_id == existing.id)).all():
+                db.delete(session)
+            db.commit()
+            print("ADMIN SETUP: password reset; old sessions revoked", flush=True)
+            return
+        db.add(User(
+            name="GDGC Administrator", email=email,
+            password=hasher.hash(password), college="MSIT",
+            department="Administration", year="N/A",
+            domain="Management", role="admin", created_at=int(time.time())
+        ))
+        try:
+            db.commit()
+        except IntegrityError:
+            db.rollback()
+            print("ADMIN SETUP: account already exists; check administrator credentials", flush=True)
+            return
+        print("ADMIN SETUP: account created", flush=True)
+
+
+if __name__ != "__main__":
+    provision_admin_from_env()
+
+
 if __name__ == "__main__":
     if "--create-admin" in sys.argv:
         create_admin()
