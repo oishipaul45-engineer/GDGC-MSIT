@@ -7,7 +7,7 @@ import { Component, Suspense, useEffect, useRef, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import type { Group } from 'three'
-import { ArrowUpRight, ArrowDown, ArrowLeft, Sun, Moon, Menu, X, LogOut, Search } from 'lucide-react'
+import { ArrowUpRight, ArrowDown, ArrowLeft, ShieldCheck, Sun, Moon, Menu, X, LogOut, Search } from 'lucide-react'
 import { Link, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 const chapter='https://gdg.community.dev/gdg-on-campus-meghnad-saha-institute-of-technology-kolkata-india/'
 const linkedin='https://www.linkedin.com/company/google-developer-group-on-campus-msit/'
@@ -497,6 +497,17 @@ function Landing(){
     <section className="wrap section universe-archive" id="community-memories"><div className="section-marker mono"><span>COMMUNITY MEMORIES</span><span>THE REAL PEOPLE BEHIND THE STORY</span></div><h2>Beyond the illustrations.</h2><p>Real moments from the GDGC MSIT community archive. Photographs: GDGC MSIT reference website.</p><div className="universe-archive-grid"><Photo file="gathering.png" alt="GDGC MSIT community group in an auditorium"/><Photo file="people.png" alt="GDGC MSIT community members together"/><Photo file="together.png" alt="GDGC MSIT group photograph"/></div><a className="textlink" href={chapter} target="_blank" rel="noreferrer">Official chapter archive <ArrowUpRight size={18}/></a><p><a className="textlink" href="https://gdgcmsit.netlify.app/" target="_blank" rel="noreferrer">View photo sources</a> &nbsp; <a className="textlink" href={linkedin} target="_blank" rel="noreferrer">Official LinkedIn updates</a></p></section>
     <SocialHighlights/>
     <section className="join-band reveal"><div className="wrap section"><div className="section-marker mono"><span><b>05.</b> YOUR NEXT MOVE</span><span>THE DOOR IS OPEN</span></div><div className="join-copy"><span className="handwritten">You don't have to know it all.</span><h2>Just bring<br/>your <em>curiosity.</em></h2><p>Start with a conversation. End with something that matters.</p><Link className="cta" to="/join">Count me in <ArrowUpRight/></Link><Link className="join-login" to="/login">Already a member? Sign in ↗</Link></div><div className="universe-finale"><img src="/byte-universe/finale.svg" alt="Byte inviting you to start your next chapter" loading="lazy"/></div></div></section>
+    <section id="admin-access" className="wrap admin-access-section" aria-labelledby="admin-access-title">
+      <div className="admin-access-panel">
+        <div className="admin-access-mark" aria-hidden="true"><ShieldCheck size={42} strokeWidth={1.8}/></div>
+        <div className="admin-access-copy">
+          <span className="mono">AUTHORIZED PERSONNEL ONLY</span>
+          <h2 id="admin-access-title">Admin access.</h2>
+          <p>Sign in to view registered member records securely.</p>
+        </div>
+        <Link className="cta admin-access-link" to="/admin/login">Admin Login <ArrowUpRight size={18}/></Link>
+      </div>
+    </section>
   </main>
 }
 
@@ -568,7 +579,7 @@ export default function App(){const [dark,setDark]=useState(()=>localStorage.get
         </g>
 
     </svg>
-</button>{user?<><Link className="nav-join" to={user.role==='admin'?'/admin':'/passport'}>Account</Link><button className="icon-btn" aria-label="Log out" onClick={logout}><LogOut size={19}/></button></>:<Link className="nav-join" to="/join">Join <ArrowUpRight size={16}/></Link>}<button className="menu-btn icon-btn" aria-label="Menu" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div></div></header><Routes><Route path="/" element={<Landing/>}/><Route path="/join" element={<Auth key="join" mode="join" onUser={setUser}/>}/><Route path="/login" element={<Auth key="login" mode="login" onUser={setUser}/>}/><Route path="/admin/login" element={<Auth key="admin" mode="admin" onUser={setUser}/>}/><Route path="/passport" element={ready?<Passport user={user}/>:<LoadingPass/>}/><Route path="/admin" element={ready?<Admin user={user}/>:<LoadingPass/>}/><Route path="*" element={<MissingPage/>}/></Routes><ByteGuide/><footer className="wrap footer"><div><strong>GDGC / MSIT</strong><p>Meghnad Saha Institute of Technology<br/>Kolkata, India</p></div><div><a href={chapter} target="_blank" rel="noreferrer">Official chapter ↗</a><a href={linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a><Link to="/admin/login">Admin access</Link></div><span className="mono">DESIGNED FOR THE CURIOUS.<br/>INDEPENDENT STUDENT PROJECT / 2026</span></footer></>}
+</button>{user?<><Link className="nav-join" to={user.role==='admin'?'/admin':'/passport'}>Account</Link><button className="icon-btn" aria-label="Log out" onClick={logout}><LogOut size={19}/></button></>:<Link className="nav-join" to="/join">Join <ArrowUpRight size={16}/></Link>}<button className="menu-btn icon-btn" aria-label="Menu" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div></div></header><Routes><Route path="/" element={<Landing/>}/><Route path="/join" element={<Auth key="join" mode="join" onUser={setUser}/>}/><Route path="/login" element={<Auth key="login" mode="login" onUser={setUser}/>}/><Route path="/admin/login" element={<Auth key="admin" mode="admin" onUser={setUser}/>}/><Route path="/passport" element={ready?<Passport user={user}/>:<LoadingPass/>}/><Route path="/admin" element={ready?<Admin user={user}/>:<LoadingPass/>}/><Route path="*" element={<MissingPage/>}/></Routes><ByteGuide/><footer className="wrap footer"><div><strong>GDGC / MSIT</strong><p>Meghnad Saha Institute of Technology<br/>Kolkata, India</p></div><div><a href={chapter} target="_blank" rel="noreferrer">Official chapter ↗</a><a href={linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a><Link to="/admin/login">Admin Login</Link></div><span className="mono">DESIGNED FOR THE CURIOUS.<br/>INDEPENDENT STUDENT PROJECT / 2026</span></footer></>}
 
 
 
